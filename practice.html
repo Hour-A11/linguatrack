@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice | LinguaTrack</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <a class="brand-link" href="./index.html">LinguaTrack</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="./dashboard.html">Dashboard</a>
+      <span id="userStatus" class="pill">Not signed in</span>
+      <button id="authBtn" class="btn btn-primary">Sign In</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 class="title" id="pageTitle">Practice</h1>
+      <p class="muted" id="pageSub">اختر سيناريو ثم ابدأ تسجيل الصوت.</p>
+    </div>
+
+    <section class="grid-3">
+      <!-- (A) Card السيناريو -->
+      <div class="card">
+        <h3>Scenario</h3>
+
+        <!-- اختيار سيناريو -->
+        <label class="label">Choose scenario</label>
+        <select id="scenarioSelect" class="input">
+          <!-- سيتم تعبئته بالجافاسكربت -->
+        </select>
+
+        <div class="divider"></div>
+
+        <!-- الجملة المطلوبة -->
+        <label class="label">Target sentence</label>
+        <div class="quote" id="targetSentence">Loading...</div>
+
+        <button id="newSentenceBtn" class="btn btn-ghost w-full">New sentence</button>
+      </div>
+
+      <!-- (B) Card التسجيل -->
+      <div class="card">
+        <h3>Speaking</h3>
+
+        <p class="muted">
+          <!-- ملاحظة للمبتدئ: Web Speech API يعتمد على المتصفح -->
+          ملاحظة: التعرف على الكلام (Speech Recognition) يعتمد على دعم المتصفح.
+        </p>
+
+        <div class="status-row">
+          <span class="label">Status</span>
+          <span id="statusPill" class="pill pill-idle">Idle</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="startBtn" class="btn btn-primary">Start</button>
+          <button id="stopBtn" class="btn btn-ghost" disabled>Stop</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <label class="label">Recognized text (what the browser heard)</label>
+        <textarea id="recognizedText" class="textarea" placeholder="راح يظهر هنا الكلام اللي فهمه المتصفح..." readonly></textarea>
+
+        <div class="hint">
+          إذا طلع الكلام غلط، هذا طبيعي أحيانًا. الهدف عندنا تقييم تقريبي وتحسين تدريجي.
+        </div>
+      </div>
+
+      <!-- (C) Card النتائج -->
+      <div class="card">
+        <h3>Result</h3>
+
+        <div class="score-box">
+          <div class="score-title">Accuracy</div>
+          <div class="score-num" id="scoreNum">—%</div>
+          <div class="muted" id="scoreNote">تكلم أول وبعدين بنحسب النسبة</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <label class="label">Differences (simple)</label>
+        <div class="diff" id="diffBox">
+          <!-- راح نعرض مقارنة بسيطة -->
+          —
+        </div>
+
+        <div class="divider"></div>
+
+        <button id="saveBtn" class="btn btn-primary w-full" disabled>Save result to Firebase</button>
+        <p class="muted small">
+          الحفظ يحتاج تسجيل دخول (Firebase Auth). إذا مو مسجل، بنطلب منك تسجل.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/practice.js"></script>
+</body>
+</html>

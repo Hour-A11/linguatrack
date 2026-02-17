@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaTrack</title>
+
+  <!-- ربط ملف الـ CSS -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <!-- شريط علوي بسيط -->
+  <header class="nav">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <span>LinguaTrack</span>
+    </div>
+
+    <!-- هنا نعرض حالة تسجيل الدخول -->
+    <div class="nav-actions">
+      <span id="userStatus" class="pill">Not signed in</span>
+
+      <!-- زر تسجيل دخول/خروج (حسب الحالة) -->
+       <button id="authBtn" class="btn btn-primary">Sign In</button> 
+
+    </div>  
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <h1 class="title">Smart Speaking Trainer</h1>
+      <p class="muted">
+        <!-- شرح بسيط للمستخدم -->
+        اختر اللغة، تدرب على جمل محادثة، سجّل صوتك، وخذ تقييم (Score) — ثم احفظ نتيجتك في Firebase.
+      </p>
+
+      <!-- خطوات بسيطة توضح الـ Flow (يبين فهمك) -->
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Choose</div>
+            <div class="step-desc">اختار English أو Turkish</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Speak</div>
+            <div class="step-desc">اضغط Start وتكلم</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Score</div>
+            <div class="step-desc">نشوف النص ونحسب الدقة</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- كروت اختيار اللغة -->
+    <section class="grid-2">
+      <a class="card lang-card" href="./practice.html?lang=en">
+        <div class="lang-badge">EN</div>
+        <h2>English Practice</h2>
+        <p class="muted">محادثات للوظيفة، السفر، الحياة اليومية.</p>
+        <span class="linkish">Start →</span>
+      </a>
+
+      <a class="card lang-card" href="./practice.html?lang=tr">
+        <div class="lang-badge">TR</div>
+        <h2>Turkish Practice</h2>
+        <p class="muted">محادثات للسفر، التسوق، مواقف يومية.</p>
+        <span class="linkish">Start →</span>
+      </a>
+    </section>
+
+    <section class="card mini">
+      <h3>Dashboard</h3>
+      <p class="muted">
+        لوحة التقدم تعرض عدد الجلسات ومتوسط الدقة وآخر المحاولات. (تحتاجين تسجيل دخول عشان تشوفين بياناتك)
+      </p>
+      <a class="btn btn-ghost" href="./dashboard.html">Open Dashboard</a>
+    </section>
+  </main>
+
+  <!-- ربط JavaScript كـ module عشان نستخدم import -->
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | LinguaTrack</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <a class="brand-link" href="./index.html">LinguaTrack</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="./practice.html?lang=en">Practice EN</a>
+      <a class="btn btn-ghost" href="./practice.html?lang=tr">Practice TR</a>
+      <span id="userStatus" class="pill">Not signed in</span>
+      <button id="authBtn" class="btn btn-primary">Sign In</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 class="title">Dashboard</h1>
+      <p class="muted">هنا نشوف تقدمك. (تحتاج تسجيل دخول)</p>
+    </div>
+
+    <!-- كروت احصائيات -->
+    <section class="grid-3">
+      <div class="card stat">
+        <div class="stat-label">Sessions</div>
+        <div class="stat-value" id="sessionsCount">—</div>
+      </div>
+
+      <div class="card stat">
+        <div class="stat-label">Average Score</div>
+        <div class="stat-value" id="avgScore">—%</div>
+      </div>
+
+      <div class="card stat">
+        <div class="stat-label">Best Language</div>
+        <div class="stat-value" id="bestLang">—</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-head">
+        <h3>Recent Results</h3>
+
+        <!-- فلتر بسيط -->
+        <select id="langFilter" class="input input-small">
+          <option value="all">All</option>
+          <option value="en">English</option>
+          <option value="tr">Turkish</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Language</th>
+              <th>Scenario</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="4" class="muted">No data yet…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="muted small">
+        ملاحظة: البيانات محفوظة لكل مستخدم (حسب uid) داخل Firestore.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

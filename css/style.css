@@ -1,0 +1,426 @@
+/* =========================
+   LinguaTrack - Soft Tech UI
+   (مبني على كلاساتك الحالية)
+   ========================= */
+
+:root{
+  --bg:#f6f7ff;
+  --surface: rgba(255,255,255,.78);
+  --surface2: rgba(255,255,255,.92);
+  --text:#0f172a;
+  --muted: rgba(15,23,42,.62);
+  --line: rgba(15,23,42,.10);
+
+  /* لون واحد خفيف (بنفسجي/أزرق) */
+  --accent:#6d5efc;
+  --accent2:#3a7bff;
+
+  --shadow: 0 18px 60px rgba(15,23,42,.08);
+  --shadow2: 0 10px 30px rgba(109,94,252,.18);
+  --radius:18px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 520px at 10% 10%, rgba(109,94,252,.12), transparent 50%),
+    radial-gradient(900px 540px at 90% 0%, rgba(58,123,255,.10), transparent 55%),
+    radial-gradient(1100px 620px at 60% 100%, rgba(109,94,252,.10), transparent 55%),
+    var(--bg);
+}
+
+/* ===== Layout ===== */
+.container{
+  width:min(1100px, 92%);
+  margin: 26px auto 60px;
+}
+
+/* ===== Header / Nav (كلاساتك) ===== */
+header.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+
+  width:min(1100px, 92%);
+  margin: 14px auto 0;
+
+  padding:14px 14px;
+  border:1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--surface2), var(--surface));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+
+  position: sticky;
+  top: 14px;
+  z-index: 10;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-dot{
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  background:
+    radial-gradient(14px 14px at 30% 30%, rgba(255,255,255,.9), transparent 60%),
+    linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 10px 30px rgba(109,94,252,.25);
+  position:relative;
+}
+.logo-dot::after{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.45);
+}
+
+.brand-link{
+  text-decoration:none;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing:.2px;
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+/* ===== Buttons (كلاساتك) ===== */
+.btn{
+  appearance:none;
+  cursor:pointer;
+  border:none;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:13px;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, border-color .15s ease;
+}
+
+/* زر شفاف */
+.btn-ghost{
+  background: rgba(255,255,255,.70);
+  border:1px solid var(--line);
+  color: var(--text);
+}
+.btn-ghost:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15,23,42,.07);
+  border-color: rgba(109,94,252,.28);
+}
+
+/* زر أساسي */
+.btn-primary{
+  color:#fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 12px 30px rgba(109,94,252,.22);
+}
+.btn-primary:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+/* ===== Pill (userStatus عندك) ===== */
+.pill{
+  max-width: 260px;
+  overflow:hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size:12px;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.65);
+}
+
+/* ===== Page head (كلاساتك) ===== */
+.page-head{ margin: 26px 0 16px; }
+.title{
+  margin:0 0 6px;
+  font-size: 34px;
+  letter-spacing:-.6px;
+}
+.muted{ color: var(--muted); }
+
+/* ===== Grids (كلاساتك) ===== */
+.grid-3{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ===== Cards (كلاساتك) ===== */
+.card{
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface2), var(--surface));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  padding: 18px;
+  position: relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: radial-gradient(320px 120px at 20% 10%, rgba(109,94,252,.16), transparent 60%);
+  pointer-events:none;
+}
+
+/* Stats card */
+.card.stat .stat-label{
+  font-size: 13px;
+  font-weight: 900;
+  color: rgba(15,23,42,.72);
+  margin-bottom: 10px;
+}
+.card.stat .stat-value{
+  font-size: 38px;
+  font-weight: 950;
+  letter-spacing:-.6px;
+}
+
+/* ===== Inputs (كلاساتك) ===== */
+.input{
+  padding:10px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.80);
+  outline:none;
+  font-weight: 800;
+  color: var(--text);
+}
+.input:focus{
+  border-color: rgba(109,94,252,.45);
+  box-shadow: 0 0 0 4px rgba(109,94,252,.12);
+}
+.input-small{ padding:10px 12px; }
+
+/* ===== Table (كلاساتك) ===== */
+.table-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding: 2px 0 12px;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+  margin-bottom: 10px;
+}
+.table-head h3{
+  margin:0;
+  font-size: 18px;
+  letter-spacing:-.2px;
+}
+
+.table-wrap{ width:100%; overflow:auto; }
+.table{
+  width:100%;
+  border-collapse: collapse;
+}
+.table th, .table td{
+  text-align:left;
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+}
+.table th{
+  font-size: 12px;
+  letter-spacing:.6px;
+  text-transform: uppercase;
+  color: rgba(15,23,42,.55);
+}
+.table td{ font-size:14px; }
+.table td strong{ color: var(--accent); }
+
+/* Small text */
+.small{ font-size:12px; margin-top: 10px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 980px){
+  header.nav{ position:static; }
+  .grid-3{ grid-template-columns: 1fr; }
+  .title{ font-size: 28px; }
+  .pill{ max-width: 180px; }
+}
+/* === Minimal Tech Glow (ADD ONLY) === */
+
+/* الروابط داخل كروت/أزرار بدون لون أزرق */
+a{ color: inherit; }
+
+/* كروت حيوية + Glow */
+.card{
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 22px 55px rgba(15,23,42,.12), 0 16px 40px rgba(109,94,252,.18);
+  border-color: rgba(109,94,252,.28);
+}
+
+/* Glow خفيف للهيدر */
+header.nav{ position: sticky; }
+header.nav::before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:24px;
+  background: linear-gradient(135deg, rgba(109,94,252,.28), rgba(58,123,255,.18));
+  filter: blur(10px);
+  opacity:.55;
+  z-index:-1;
+}
+/* =========================
+   Index Page Enhancements (ADD ONLY)
+   يدعم: hero, steps, grid-2, lang-card, lang-badge, linkish, mini
+   Tech Glow + تأثيرات ناعمة
+   ========================= */
+
+/* شبكة اختيار اللغة */
+.grid-2{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:16px;
+  margin-top:16px;
+}
+
+/* كرت الـ Hero */
+.hero{
+  padding:22px;
+  margin-top:20px;
+}
+.hero .title{
+  margin:0 0 8px;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius: var(--radius);
+  background: radial-gradient(420px 160px at 20% 0%, rgba(109,94,252,.22), transparent 60%),
+              radial-gradient(420px 160px at 80% 20%, rgba(58,123,255,.16), transparent 60%);
+  pointer-events:none;
+  z-index:-1;
+  filter: blur(10px);
+  opacity:.55;
+}
+
+/* Steps */
+.steps{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+  margin-top:16px;
+}
+.step{
+  display:flex;
+  gap:10px;
+  padding:12px 12px;
+  border:1px solid rgba(15,23,42,.08);
+  border-radius: 16px;
+  background: rgba(255,255,255,.65);
+}
+.step-num{
+  width:30px;
+  height:30px;
+  border-radius: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  color:white;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 10px 22px rgba(109,94,252,.22);
+}
+.step-title{
+  font-weight:900;
+  margin-bottom:2px;
+}
+.step-desc{
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* كروت اللغة */
+.lang-card{
+  display:block;
+  text-decoration:none;
+  position:relative;
+  overflow:hidden;
+}
+.lang-card::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius: var(--radius);
+  background: radial-gradient(360px 140px at 10% 10%, rgba(58,123,255,.16), transparent 60%),
+              radial-gradient(360px 140px at 90% 0%, rgba(109,94,252,.18), transparent 60%);
+  pointer-events:none;
+  z-index:-1;
+  filter: blur(10px);
+  opacity:.55;
+}
+.lang-card h2{
+  margin:10px 0 6px;
+  letter-spacing:-.2px;
+}
+.lang-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:34px;
+  border-radius: 14px;
+  font-weight:900;
+  color:white;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 12px 26px rgba(109,94,252,.22);
+}
+
+/* رابط Start */
+.linkish{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+  font-weight:900;
+  color: var(--accent);
+}
+
+/* Mini card */
+.mini h3{
+  margin:0 0 8px;
+}
+
+/* Glow وتأثيرات Hover للكروت */
+.lang-card:hover, .hero:hover, .mini:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 22px 55px rgba(15,23,42,.12), 0 16px 40px rgba(109,94,252,.18);
+  border-color: rgba(109,94,252,.28);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .grid-2{ grid-template-columns: 1fr; }
+  .steps{ grid-template-columns: 1fr; }
+}
+
